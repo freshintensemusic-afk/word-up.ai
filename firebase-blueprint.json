@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "Generated game asset metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "prompt": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string" },
+        "style": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "is3D": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "url", "type", "style"]
+    },
+    "Commit": {
+      "title": "Commit",
+      "description": "Version control commit",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "engine": { "type": "string" },
+        "description": { "type": "string" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "engine", "description", "messages"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "Generated assets"
+    },
+    "/commits/{commitId}": {
+      "schema": "Commit",
+      "description": "Project commits"
+    }
+  }
+}
